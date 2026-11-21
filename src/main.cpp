@@ -15,12 +15,19 @@
 #include "bits.hpp"
 #include "config.hpp"
 #include "csr.hpp"
+#include "fetch_stage.hpp"
+#include "memory_seam.hpp"
 #include "elf_loader.hpp"
 #include "hart.hpp"
 #include "machine.hpp"
 #include "ram.hpp"
 #include "registers.hpp"
-
+#include "decode_stage.hpp"
+#include "execute_stage.hpp"
+#include "memory_stage.hpp"
+#include "atomic_memory.hpp"
+#include "cache_hierarchy.hpp"
+#include "writeback_stage.hpp"
 namespace {
 
 // --- Synthetic ELF builder, used only by the self-test below -----------
@@ -410,6 +417,7 @@ int main(int argc, char** argv) {
     print_summary(cfg);
 
     Machine machine(cfg);
+    CacheHierarchy cache_hierarchy(cfg, machine.ram());
     std::cout << "Machine constructed with " << machine.hart_count() << " HART(s), "
               << machine.ram().size() << " bytes of RAM.\n";
 
@@ -426,7 +434,19 @@ int main(int argc, char** argv) {
     // Per spec: "the entry point address (e_entry in the ELF header)
     // needs to be set in the program counter register." Set it on HART 0
     // for now (multi-HART entry semantics come later with the pipeline).
-    machine.hart(0).regs.set_pc(elf_result.entry_point);
+    // Temporary multi-HART test: start every HART at the ELF entry point.
+    // Start only HART 0.
+// Other HARTs remain parked until start_hart is called.
+machine.hart(0).regs.set_pc(elf_result.entry_point);
+
+for (int i = 1; i < machine.hart_count(); ++i) {
+    machine.hart(i).park(Hart::ParkReason::Stopped);
+}
+    std::cout << "ELF entry point: 0x"
+          << std::hex << elf_result.entry_point << "\n";
+    std::cout << "Executable end: 0x"
+          << std::hex << elf_result.executable_end
+          << std::dec << "\n";
 
     std::cout << "Program counter should be set to 0x"
               << std::hex << std::setw(8) << std::setfill('0')
@@ -449,6 +469,393 @@ int main(int argc, char** argv) {
         std::cout << "Wrote " << machine.ram().size() << " bytes to '" << cfg.output_file << "'.\n";
     }
 
-    // TODO: start pipeline threads.
-    return 0;
+    // Test the two-phase pipeline register.
+    Hart pipeline_hart(2);
+
+    // Initially, current contains a NOP.
+    assert(pipeline_hart.fetch_decode.current.inst == 0x00000013);
+
+    // Write a new instruction into next.
+    pipeline_hart.fetch_decode.next.inst = 0x00500093;
+
+    // Current should not change until commit.
+    assert(pipeline_hart.fetch_decode.current.inst == 0x00000013);
+
+    // Transfer next to current.
+    pipeline_hart.fetch_decode.commit();
+
+    assert(pipeline_hart.fetch_decode.current.inst == 0x00500093);
+
+    // Insert a NOP bubble.
+    pipeline_hart.fetch_decode.insert_bubble();
+    pipeline_hart.fetch_decode.commit();
+
+    assert(pipeline_hart.fetch_decode.current.inst == 0x00000013);
+
+    std::cout << "Pipeline register test passed!" << std::endl;
+    // Create independent Fetch and Decode stages for every HART.
+    std::vector<FetchStage> fetch_stages;
+    std::vector<DecodeStage> decode_stages;
+    
+    fetch_stages.reserve(machine.hart_count());
+    decode_stages.reserve(machine.hart_count());
+    
+    for (int i = 0; i < machine.hart_count(); ++i) {
+        fetch_stages.emplace_back(cfg);
+        decode_stages.emplace_back(cfg);
+    }
+    
+    ExecuteStage execute_stage;
+    MemoryStage memory_stage;
+    WritebackStage writeback_stage;
+
+    AtomicMemory atomic_memory(machine);
+    
+    
+    PhysicalMemorySeam memory(
+        machine.ram(),
+        atomic_memory
+    );
+    memory.set_cache_hierarchy(cache_hierarchy);
+    // Virtual-memory interface for Sv32 translation.
+VirtualMemorySeam virtual_memory(
+    machine.ram(),
+    0,
+    atomic_memory
+);
+
+// Configure TLB capacity.
+virtual_memory.configure_tlb(
+    cfg.tlb_slots,
+    cfg.tlb_eviction
+);
+
+// Connect the cache hierarchy.
+virtual_memory.set_cache_hierarchy(cache_hierarchy);
+// Select the memory interface based on the MMU setting.
+MemorySeam& active_memory =
+    (cfg.mmu == OnOff::On)
+        ? static_cast<MemorySeam&>(virtual_memory)
+        : static_cast<MemorySeam&>(memory);
+    const int max_cycles = 10000;
+bool pipeline_finished = false;
+
+// Track whether any HART requested machine termination.
+bool machine_exit_requested = false;
+int machine_exit_code = 0;
+    // Track completion independently for every HART.
+    std::vector<bool> hart_finished(
+        machine.hart_count(),
+        false
+    );
+    for (int cycle = 1; cycle <= max_cycles; ++cycle) {
+        std::cout << "\n===== Cycle " << cycle << " =====\n";
+        
+        for (int hart_id = 0; hart_id < machine.hart_count(); ++hart_id) {
+            if (machine.hart(hart_id).parked) {
+                continue;
+            }
+
+            if (hart_finished[hart_id]) {
+                continue;
+            }
+            
+            // Get this HART's state and pipeline stages.
+            Hart& current_hart = machine.hart(hart_id);
+            FetchStage& current_fetch = fetch_stages[hart_id];
+            DecodeStage& current_decode = decode_stages[hart_id];
+            
+            // Use them in the existing pipeline.
+            Hart& hart = current_hart;
+            FetchStage& fetch = current_fetch;
+            DecodeStage& decode_stage = current_decode;
+            // Keep the virtual-memory interface synchronized
+// with the current HART's SATP register.
+if (cfg.mmu == OnOff::On) {
+    virtual_memory.set_satp(hart.csr.satp());
+}
+        
+        std::cout << "Executing HART "
+              << current_hart.id
+              << " at cycle "
+              << cycle << "\n";
+        
+        
+        // Stage 5: Writeback
+const Instruction& wb = hart.memory_writeback.current;
+
+// Perform register writeback and instruction retirement.
+writeback_stage.process(hart, machine);
+
+if (wb.valid) {
+    std::cout << "Writeback completed at cycle "
+              << cycle << " for instruction 0x"
+              << std::hex << wb.inst << std::dec << "\n";
+}
+
+// A HART that stopped itself must not execute younger instructions.
+if (hart.parked) {
+    hart.clear_pipeline();
+    hart_finished[hart_id] = false;
+    continue;
+}
+
+if (wb.valid) {
+    std::cout << "Writeback completed at cycle "
+              << cycle << " for instruction 0x"
+              << std::hex << wb.inst << std::dec << "\n";
+}
+        // ECALL has retired. Stop this HART without executing
+        // any younger instructions.
+        if (hart.exit_requested) {
+    // Save the exit code requested through a0.
+    machine_exit_code = hart.exit_code;
+    machine_exit_requested = true;
+
+    std::cout << "HART " << hart_id
+              << " requested machine exit with code "
+              << machine_exit_code
+              << " at cycle " << cycle << "\n";
+
+    // Stop this HART's pipeline.
+    hart.clear_pipeline();
+    hart_finished[hart_id] = true;
+
+    // Exit terminates the entire virtual machine.
+    break;
+}
+// Handle a pending multi-cycle memory operation.
+if (hart.memory_stall) {
+    if (hart.memory_stall_cycles > 0) {
+        --hart.memory_stall_cycles;
+    }
+
+    // The memory operation is still waiting.
+    if (hart.memory_stall_cycles > 0) {
+        hart.memory_writeback.insert_bubble();
+        hart.commit_pipeline();
+        continue;
+    }
+    // The waiting period has finished.
+    hart.memory_stall = false;
+
+// The instruction waiting in Decode/Execute may have
+// outdated operands because older instructions retired
+// while the pipeline was frozen.
+hart.memory_operands_need_refresh = true;
+}
+
+// The pending memory operation can now complete.
+if (hart.memory_stall && hart.memory_stall_cycles == 0) {
+    hart.memory_stall = false;
+}
+// Identify memory instructions entering the Memory stage.
+const Instruction& memory_instruction =
+    hart.execute_memory.current;
+
+const uint32_t memory_opcode =
+    memory_instruction.inst & 0x7Fu;
+
+const bool is_memory_instruction =
+    memory_instruction.valid &&
+    (memory_opcode == 0x03u ||  // LOAD
+     memory_opcode == 0x23u ||  // STORE
+     memory_opcode == 0x2Fu);   // ATOMIC
+// Check latency once for each memory instruction.
+if (is_memory_instruction && !hart.memory_delay_completed) {
+
+    // Determine the memory access size.
+    const uint32_t funct3 =
+        (memory_instruction.inst >> 12) & 0x7u;
+
+    uint32_t size_bytes = 4;
+
+    if (memory_opcode != 0x2Fu) {
+        switch (funct3) {
+            case 0x0:
+            case 0x4:
+                size_bytes = 1;
+                break;
+            case 0x1:
+            case 0x5:
+                size_bytes = 2;
+                break;
+            default:
+                size_bytes = 4;
+                break;
+        }
+    }
+
+    const bool is_write =
+        memory_opcode == 0x23u ||
+        memory_opcode == 0x2Fu;
+
+    const uint32_t delay =
+        active_memory.memory_access_delay(
+            hart.id,
+            memory_instruction.result,
+            size_bytes,
+            is_write
+        );
+
+    // Remember that this instruction has been checked.
+    hart.memory_delay_completed = true;
+
+    if (delay > 0) {
+        hart.memory_stall = true;
+        hart.memory_stall_cycles = delay;
+        std::cout << "Memory stall: HART " << hart.id
+          << ", cycle " << cycle
+          << ", delay " << delay
+          << ", address 0x" << std::hex
+          << memory_instruction.result << std::dec
+          << "\n";
+
+        // Prevent the memory instruction from advancing.
+        hart.memory_writeback.insert_bubble();
+        hart.commit_pipeline();
+        continue;
+    }
+}
+        // Stage 4: Memory
+        memory_stage.process(hart, active_memory);
+        hart.memory_delay_completed = false;
+        // Remember whether this cycle is resuming after a memory stall.
+const bool refresh_after_stall = hart.memory_operands_need_refresh;
+        // Stage 3: Execute
+        if (execute_stage.execute(hart, &fetch)
+        != ExecuteResult::Success) {
+             std::cerr << "Execute failed\n";
+             return 1;
+        }
+        // The resumed Execute stage has consumed the refreshed operands.
+        if (refresh_after_stall) {
+            hart.memory_operands_need_refresh = false;
+        }
+        // Detect control-flow mispredictions in Execute.
+const Instruction& executed = hart.execute_memory.next;
+
+// Redirect only when the predicted next PC was incorrect.
+const bool control_redirected =
+    executed.valid &&
+    executed.control_mispredicted;
+
+if (control_redirected) {
+    std::cout << "Control-flow redirect detected in cycle "
+              << cycle << "\n";
+}
+        
+        if (control_redirected) {
+            std::cout << "Control-flow redirect detected in cycle "
+            << cycle << "\n";
+        }
+        
+        // Stage 2: Decode
+        
+        if (control_redirected) {
+            // Discard the younger instruction on the wrong path.
+            hart.decode_execute.insert_bubble();
+            hart.load_use_stall = false;
+        } else {
+            if (decode_stage.decode(hart) != DecodeResult::Success) {
+                std::cerr << "Decode failed\n";
+                return 1;
+            }
+        }
+        // Display a message whenever Decode detects a load-use hazard.
+        if (hart.load_use_stall) {
+            std::cout << "Load-use stall detected in cycle "
+            << cycle << "\n";
+        }
+
+        // Stage 1: Fetch instructions unless the pipeline is stalled.
+        if (!hart.exit_requested &&
+        hart.regs.pc() < elf_result.executable_end) {
+            if (!hart.load_use_stall) {
+                if (fetch.fetch(hart, active_memory)
+                != FetchResult::Success) {
+                    std::cerr << "Fetch failed\n";
+                    return 1;
+                }
+                std::cout << "Fetch completed\n";
+            } else {
+                std::cout << "Load-use stall: Fetch paused\n";
+            }
+        } else {
+            // No more instructions to fetch.
+            hart.fetch_decode.insert_bubble();
+        }
+        // Advance all pipeline registers together.
+        hart.commit_pipeline();
+        std::cout << "Pipeline registers committed\n";
+        // Stop when Fetch is finished and the pipeline is empty.
+        bool fetch_finished =
+        hart.exit_requested ||
+        hart.regs.pc() >= elf_result.executable_end;
+        
+        bool pipeline_empty =
+        !hart.fetch_decode.current.valid &&
+        !hart.decode_execute.current.valid &&
+        !hart.execute_memory.current.valid &&
+        !hart.memory_writeback.current.valid;
+
+        if (fetch_finished && pipeline_empty) {
+            std::cout << "HART " << hart_id
+            << " finished at cycle "
+            << cycle << "\n";
+            
+            hart_finished[hart_id] = true;
+        }
+        
+        } // End of per-HART loop
+        
+        if (machine_exit_requested) {
+    pipeline_finished = true;
+    break;
+}
+// Falling edge: apply HART starts requested during this cycle.
+// Newly started HARTs begin fetching on the next cycle.
+machine.apply_pending_hart_starts();
+        
+        // Check whether every scheduled HART has finished.
+        // Check whether every active HART has finished.
+// Parked HARTs do not prevent the machine from finishing.
+bool all_harts_finished = true;
+
+for (int i = 0; i < machine.hart_count(); ++i) {
+    const Hart& h = machine.hart(i);
+
+    if (!h.parked && !hart_finished[i]) {
+        all_harts_finished = false;
+        break;
+    }
+}
+
+if (all_harts_finished) {
+    pipeline_finished = true;
+    break;
+}
+        } // End of outer cycle loop
+        
+        if (!pipeline_finished) {
+            std::cerr << "Error: Pipeline did not finish within "
+            << max_cycles << " cycles.\n";
+            return 1;
+        }
+
+        for (int i = 0; i < machine.hart_count(); ++i) {
+            Hart& h = machine.hart(i);
+            
+            std::cout << "\nHART " << i << " final registers:\n";
+            std::cout << "x1 = " << h.regs.read(1) << "\n";
+            std::cout << "x2 = " << h.regs.read(2) << "\n";
+            std::cout << "x3 = " << h.regs.read(3) << "\n";
+            std::cout << "x4 = " << h.regs.read(4) << "\n";
+            std::cout << "x5 (mhartid) = " << h.regs.read(5) << "\n";
+            std::cout << "x6 (address) = " << h.regs.read(6) << "\n";
+            std::cout << "x7 (value) = " << h.regs.read(7) << "\n";
+        }
+
+    return machine_exit_requested ? machine_exit_code : 0;
+
 }

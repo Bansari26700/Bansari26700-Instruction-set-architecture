@@ -1,42 +1,127 @@
-// machine.hpp
-//
-// The top-level machine: owns the shared RAM and exactly `cfg.harts`
-// Hart objects (each with its own independent register file and CSR
-// file, per spec). This is the piece that was previously missing —
-// RegisterFile/CsrFile existed as classes, but nothing actually
-// instantiated one set per HART based on the -harts configuration value.
-//
-// This class does NOT yet run anything (no pipeline, no threads) — it
-// only owns and constructs the per-HART state and shared memory, ready
-// for the pipeline stages to be built on top of it next.
 
 #pragma once
 
 #include <vector>
+#include <mutex>
+#include <cstdint>
 
 #include "config.hpp"
 #include "hart.hpp"
 #include "ram.hpp"
 
+struct HartStartRequest {
+    int hart_id;
+    uint32_t start_pc;
+    uint32_t argument;
+};
+
 class Machine {
 public:
     explicit Machine(const Config& cfg) : ram_(cfg.mem_bytes) {
         harts_.reserve(static_cast<size_t>(cfg.harts));
+
         for (int i = 0; i < cfg.harts; ++i) {
-            // mhartid is numbered 0 to num_harts - 1, per spec.
             harts_.emplace_back(static_cast<uint32_t>(i));
         }
     }
 
-    int hart_count() const { return static_cast<int>(harts_.size()); }
+    int hart_count() const {
+        return static_cast<int>(harts_.size());
+    }
 
-    Hart& hart(int index) { return harts_[static_cast<size_t>(index)]; }
-    const Hart& hart(int index) const { return harts_[static_cast<size_t>(index)]; }
+    Hart& hart(int index) {
+        return harts_[static_cast<size_t>(index)];
+    }
+
+    const Hart& hart(int index) const {
+        return harts_[static_cast<size_t>(index)];
+    }
 
     Ram& ram() { return ram_; }
     const Ram& ram() const { return ram_; }
 
+    std::mutex& memory_mutex() {
+        return memory_mutex_;
+    }
+
+    std::mutex& io_mutex() {
+        return io_mutex_;
+    }
+
+    bool hart_is_parked(int index) const {
+        if (index < 0 || index >= hart_count()) {
+            return false;
+        }
+
+        return hart(index).parked;
+    }
+
+    // Queue a HART start to be applied at the end of the current cycle.
+    bool queue_hart_start(int index, uint32_t start_pc, uint32_t argument) {
+        if (index < 0 || index >= hart_count()) {
+            return false;
+        }
+
+        Hart& target = hart(index);
+
+        if (!target.parked) {
+            return false;
+        }
+
+        for (const auto& request : pending_hart_starts_) {
+            if (request.hart_id == index) {
+                return false;
+            }
+        }
+
+        pending_hart_starts_.push_back({index, start_pc, argument});
+        return true;
+    }
+
+    // Apply queued starts at the end of the current cycle.
+    void apply_pending_hart_starts() {
+        for (const auto& request : pending_hart_starts_) {
+            Hart& target = hart(request.hart_id);
+
+            if (target.parked) {
+                target.regs.set_pc(request.start_pc);
+                target.regs.write(10, request.argument);
+                target.clear_pipeline();
+                target.unpark();
+            }
+        }
+
+        pending_hart_starts_.clear();
+    }
+    // Immediate start retained for existing tests and compatibility.
+bool start_hart(int index, uint32_t start_pc, uint32_t argument) {
+    if (index < 0 || index >= hart_count()) {
+        return false;
+    }
+
+    Hart& target = hart(index);
+
+    if (!target.parked) {
+        return false;
+    }
+
+    target.regs.set_pc(start_pc);
+    target.regs.write(10, argument);
+    target.clear_pipeline();
+    target.unpark();
+
+    return true;
+}
+
+bool start_hart(int index, uint32_t start_pc) {
+    return start_hart(index, start_pc, 0);
+}
+
 private:
     Ram ram_;
     std::vector<Hart> harts_;
+    std::vector<HartStartRequest> pending_hart_starts_;
+
+    std::mutex memory_mutex_;
+    std::mutex io_mutex_;
 };
