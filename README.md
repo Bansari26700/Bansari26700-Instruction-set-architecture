@@ -1,6 +1,6 @@
-RISC-V Virtual Machine | Instruction Set Architecture
+### RISC-V Virtual Machine | Instruction Set Architecture
 
-Overview
+## Overview
 
 
 A C++ implementation of a RISC-V virtual machine that models processor execution, pipelined instruction processing, multi-hart execution, and memory hierarchy behavior. The project explores how instruction set architecture, processor microarchitecture, and memory management work together in a simulated computing system.
