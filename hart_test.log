@@ -1,0 +1,146 @@
+All self-tests passed.
+== RISC-V VM Configuration ==
+input elf   : tests/test_hart_syscalls.elf
+output      : -
+RV32M       : on
+RV32A       : on
+mem (bytes) : 1048576
+harts       : 2
+hz          : 100
+cache levels: 0
+mmu         : off
+tlb slots   : 8 (lru)
+bp slots    : 64 (default=0)
+Machine constructed with 2 HART(s), 1048576 bytes of RAM.
+ELF entry point: 0x100
+Executable end: 0x150
+Program counter should be set to 0x00000100.
+Pipeline register test passed!
+
+===== Cycle 1 =====
+Executing HART 0 at cycle 1
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 2 =====
+Executing HART 0 at cycle 2
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 3 =====
+Executing HART 0 at cycle 3
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 4 =====
+Executing HART 0 at cycle 4
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 5 =====
+Executing HART 0 at cycle 5
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 6 =====
+Executing HART 0 at cycle 6
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 7 =====
+Executing HART 0 at cycle 7
+ECALL stall detected in cycle 7
+Load-use stall detected in cycle 7
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 8 =====
+Executing HART 0 at cycle 8
+ECALL stall detected in cycle 8
+Load-use stall detected in cycle 8
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 9 =====
+Executing HART 0 at cycle 9
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 9
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 10 =====
+Executing HART 0 at cycle 10
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 10
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 11 =====
+Executing HART 0 at cycle 11
+ECALL stall detected in cycle 11
+Load-use stall detected in cycle 11
+Load-use stall: Fetch paused
+Pipeline registers committed
+Executing HART 1 at cycle 11
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 12 =====
+Executing HART 0 at cycle 12
+ECALL stall detected in cycle 12
+Load-use stall detected in cycle 12
+Load-use stall: Fetch paused
+Pipeline registers committed
+Executing HART 1 at cycle 12
+ECALL stall detected in cycle 12
+Load-use stall detected in cycle 12
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 13 =====
+Executing HART 1 at cycle 13
+ECALL stall detected in cycle 13
+Load-use stall detected in cycle 13
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 14 =====
+Executing HART 1 at cycle 14
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 15 =====
+Executing HART 1 at cycle 15
+Pipeline registers committed
+
+===== Cycle 16 =====
+Executing HART 1 at cycle 16
+ECALL stall detected in cycle 16
+Load-use stall detected in cycle 16
+Pipeline registers committed
+
+===== Cycle 17 =====
+Executing HART 1 at cycle 17
+ECALL stall detected in cycle 17
+Load-use stall detected in cycle 17
+Pipeline registers committed
+
+===== Cycle 18 =====
+
+HART 0 final registers:
+x1 = 0
+x3 = 0
+x4 = 0
+x5 (mhartid) = 0
+x6 (address) = 0
+x7 (value) = 0
+
+HART 1 final registers:
+x1 = 0
+x3 = 0
+x4 = 0
+x5 (mhartid) = 0
+x6 (address) = 0
+x7 (value) = 0

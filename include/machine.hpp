@@ -4,20 +4,25 @@
 #include <vector>
 #include <mutex>
 #include <cstdint>
+#include <iostream>
 
 #include "config.hpp"
 #include "hart.hpp"
 #include "ram.hpp"
 
+
 struct HartStartRequest {
     int hart_id;
+    uint32_t satp;
     uint32_t start_pc;
     uint32_t argument;
 };
 
 class Machine {
 public:
-    explicit Machine(const Config& cfg) : ram_(cfg.mem_bytes) {
+    explicit Machine(const Config& cfg)
+    : ram_(cfg.mem_bytes),
+      mmu_enabled_(cfg.mmu == OnOff::On) {
         harts_.reserve(static_cast<size_t>(cfg.harts));
 
         for (int i = 0; i < cfg.harts; ++i) {
@@ -28,6 +33,10 @@ public:
     int hart_count() const {
         return static_cast<int>(harts_.size());
     }
+    // Return whether virtual memory is enabled.
+bool mmu_enabled() const {
+    return mmu_enabled_;
+}
 
     Hart& hart(int index) {
         return harts_[static_cast<size_t>(index)];
@@ -47,6 +56,15 @@ public:
     std::mutex& io_mutex() {
         return io_mutex_;
     }
+    // Configure the output stream used by PUTCHAR.
+void set_output_stream(std::ostream& stream) {
+    output_stream_ = &stream;
+}
+
+// Return the selected output stream.
+std::ostream& output_stream() {
+    return *output_stream_;
+}
 
     bool hart_is_parked(int index) const {
         if (index < 0 || index >= hart_count()) {
@@ -57,7 +75,7 @@ public:
     }
 
     // Queue a HART start to be applied at the end of the current cycle.
-    bool queue_hart_start(int index, uint32_t start_pc, uint32_t argument) {
+    bool queue_hart_start(int index, uint32_t satp, uint32_t start_pc, uint32_t argument) {
         if (index < 0 || index >= hart_count()) {
             return false;
         }
@@ -74,7 +92,7 @@ public:
             }
         }
 
-        pending_hart_starts_.push_back({index, start_pc, argument});
+        pending_hart_starts_.push_back({index, satp, start_pc, argument});
         return true;
     }
 
@@ -83,12 +101,15 @@ public:
         for (const auto& request : pending_hart_starts_) {
             Hart& target = hart(request.hart_id);
 
-            if (target.parked) {
-                target.regs.set_pc(request.start_pc);
-                target.regs.write(10, request.argument);
-                target.clear_pipeline();
-                target.unpark();
-            }
+          if (target.parked) {
+    target.csr.set_satp(
+    mmu_enabled_ ? request.satp : 0u
+);
+    target.regs.set_pc(request.start_pc);
+    target.regs.write(13, request.argument);
+    target.clear_pipeline();
+    target.unpark();
+}
         }
 
         pending_hart_starts_.clear();
@@ -106,7 +127,7 @@ bool start_hart(int index, uint32_t start_pc, uint32_t argument) {
     }
 
     target.regs.set_pc(start_pc);
-    target.regs.write(10, argument);
+    target.regs.write(13, argument);
     target.clear_pipeline();
     target.unpark();
 
@@ -116,12 +137,34 @@ bool start_hart(int index, uint32_t start_pc, uint32_t argument) {
 bool start_hart(int index, uint32_t start_pc) {
     return start_hart(index, start_pc, 0);
 }
+// Stop a running HART.
+bool stop_hart(int index) {
+    // Reject invalid HART IDs.
+    if (index < 0 || index >= hart_count()) {
+        return false;
+    }
 
+    Hart& target = hart(index);
+
+    // Reject a HART that is already dormant.
+    if (target.parked) {
+        return false;
+    }
+
+    // Park the target and clear its pipeline.
+    target.park(Hart::ParkReason::Stopped);
+    target.clear_pipeline();
+
+    return true;
+}
 private:
     Ram ram_;
+    bool mmu_enabled_;
     std::vector<Hart> harts_;
     std::vector<HartStartRequest> pending_hart_starts_;
 
     std::mutex memory_mutex_;
     std::mutex io_mutex_;
+    // Use standard output by default.
+std::ostream* output_stream_ = &std::cout;
 };

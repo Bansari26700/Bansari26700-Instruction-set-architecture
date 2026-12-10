@@ -162,6 +162,19 @@ ElfLoadResult load_elf(const std::string& path, Ram& ram) {
         result.error = "ELF file is not little-endian (e_endian != 1): " + path;
         return result;
     }
+    if (header.e_osabi != 0) {
+    result.error = "ELF file has unsupported OS ABI (e_osabi != 0): " + path;
+    return result;
+    }
+    
+    if (header.e_version != 1) {
+    result.error = "ELF file has invalid version (e_version != 1): " + path;
+    return result;
+    }
+    if (header.e_phentsize != kProgramHeaderSize) {
+    result.error = "ELF program header entry size must be 32 bytes";
+    return result;
+    }
 
     // --- Walk the program header table, loading PT_LOAD segments -------
 
@@ -185,6 +198,11 @@ ElfLoadResult load_elf(const std::string& path, Ram& ram) {
         if (ph.p_type != kPtLoad) {
             continue; // skip non-loadable segments
         }
+        if (ph.p_filesz > ph.p_memsz) {
+            result.error = "PT_LOAD segment #" + std::to_string(i) +
+                           " has p_filesz greater than p_memsz";
+    return result;
+}
 
         if (!ram.in_bounds(ph.p_vaddr, ph.p_memsz)) {
             result.error = "PT_LOAD segment #" + std::to_string(i) +
@@ -212,6 +230,16 @@ ElfLoadResult load_elf(const std::string& path, Ram& ram) {
         // .bss is created).
         for (uint32_t b = ph.p_filesz; b < ph.p_memsz; ++b) {
             ram.write_byte(ph.p_vaddr + b, 0);
+        }
+        // Track the highest ending address of loaded segments.
+        uint32_t segment_end = ph.p_vaddr + ph.p_memsz;
+        if (segment_end > result.loaded_end) {
+            result.loaded_end = segment_end;
+        }
+        // Track the end of executable segments only.
+        if ((ph.p_flags & 0x1u) != 0 &&
+        segment_end > result.executable_end) {
+            result.executable_end = segment_end;
         }
     }
 

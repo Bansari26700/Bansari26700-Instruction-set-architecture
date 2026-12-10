@@ -1,0 +1,71 @@
+
+#include "memory_seam.hpp"
+
+// Temporary physical-memory implementation.
+// The full MMU translation will be added later.
+InstructionReadResult PhysicalMemorySeam::read_instruction(
+    uint32_t address) {
+
+    InstructionReadResult result;
+
+    // RISC-V instructions must be aligned to four bytes
+    // for the RV32IMA instruction set used in this project.
+    if ((address & 0x3u) != 0) {
+        result.fault = MemoryFault::AccessFault;
+        return result;
+    }
+
+    // Make sure all four instruction bytes fit in RAM.
+    if (!ram_.in_bounds(address, 4)) {
+        result.fault = MemoryFault::AccessFault;
+        return result;
+    }
+
+    // read_word() already combines bytes in little-endian order.
+    result.instruction = ram_.read_word(address);
+    result.fault = MemoryFault::None;
+
+    return result;
+}
+
+//
+// Virtual-memory instruction fetching using the Sv32 MMU.
+//
+InstructionReadResult VirtualMemorySeam::read_instruction(
+    uint32_t virtual_address) {
+
+    InstructionReadResult result;
+
+    // RV32IMA instructions are 4 bytes and must be aligned.
+    if ((virtual_address & 0x3u) != 0) {
+        result.fault = MemoryFault::AccessFault;
+        return result;
+    }
+
+    // Translate the virtual PC into a physical address.
+    uint64_t physical_address = 0;
+
+    MemoryFault fault = mmu_.translate_instruction(
+        virtual_address,
+        satp_,
+        physical_address
+    );
+
+    // Report a translation or memory access fault.
+    if (fault != MemoryFault::None) {
+        result.fault = fault;
+        return result;
+    }
+
+    // Make sure the physical instruction fits in RAM.
+    if (!ram_.in_bounds(physical_address, 4)) {
+        result.fault = MemoryFault::AccessFault;
+        return result;
+    }
+
+    // Fetch the 32-bit instruction in little-endian order.
+    result.instruction = ram_.read_word(physical_address);
+    result.fault = MemoryFault::None;
+
+    return result;
+}

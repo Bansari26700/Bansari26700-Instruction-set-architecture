@@ -34,6 +34,7 @@
 
 #include <array>
 #include <cstdint>
+#include <cstddef>
 
 class RegisterFile {
 public:

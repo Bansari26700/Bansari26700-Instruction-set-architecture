@@ -1,0 +1,76 @@
+All self-tests passed.
+== RISC-V VM Configuration ==
+input elf   : tests/test_getchar.elf
+output      : -
+RV32M       : on
+RV32A       : on
+mem (bytes) : 1048576
+harts       : 1
+hz          : 100
+cache levels: 0
+mmu         : off
+tlb slots   : 8 (lru)
+bp slots    : 64 (default=0)
+Machine constructed with 1 HART(s), 1048576 bytes of RAM.
+ELF entry point: 0x10000
+Executable end: 0x1001c
+Program counter should be set to 0x00010000.
+Pipeline register test passed!
+
+===== Cycle 1 =====
+Executing HART 0 at cycle 1
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 2 =====
+Executing HART 0 at cycle 2
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 3 =====
+Executing HART 0 at cycle 3
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 4 =====
+Executing HART 0 at cycle 4
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 5 =====
+Executing HART 0 at cycle 5
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 6 =====
+Executing HART 0 at cycle 6
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 7 =====
+Executing HART 0 at cycle 7
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 8 =====
+Executing HART 0 at cycle 8
+Pipeline registers committed
+
+===== Cycle 9 =====
+Executing HART 0 at cycle 9
+Pipeline registers committed
+
+===== Cycle 10 =====
+Executing HART 0 at cycle 10
+Pipeline registers committed
+
+===== Cycle 11 =====
+
+HART 0 final registers:
+x1 = 0
+x2 = 0
+x3 = 0
+x4 = 0
+x5 (mhartid) = 0
+x6 (address) = 0
+x7 (value) = 0

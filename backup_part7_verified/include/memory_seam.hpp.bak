@@ -1,0 +1,259 @@
+
+#pragma once
+
+#include <cstdint>
+
+// Possible results of an instruction memory access.
+enum class MemoryFault {
+    None,
+    PageFault,
+    AccessFault
+};
+
+// Result returned by the memory seam.
+struct InstructionReadResult {
+    uint32_t instruction = 0;
+    MemoryFault fault = MemoryFault::None;
+};
+// Result of a data memory read.
+struct DataReadResult {
+    uint32_t value = 0;
+    MemoryFault fault = MemoryFault::None;
+};
+// Interface between the Fetch stage and memory.
+//
+// Implementations must translate virtual addresses when
+// the MMU is active, check access permissions and bounds,
+// and read the instruction in little-endian order.
+class MemorySeam {
+public:
+    virtual ~MemorySeam() = default;
+
+    virtual InstructionReadResult
+    read_instruction(uint32_t virtual_address) = 0;
+
+    // Read 1, 2, or 4 bytes from data memory.
+    virtual DataReadResult read_data(
+        uint32_t virtual_address,
+        uint32_t size_bytes) = 0;
+
+    // Write 1, 2, or 4 bytes to data memory.
+    virtual MemoryFault write_data(
+        uint32_t virtual_address,
+        uint32_t size_bytes,
+        uint32_t value) = 0;
+};
+#include "ram.hpp"
+
+// Reads instructions from physical RAM.
+// This is only for testing before MMU translation is added.
+class PhysicalMemorySeam : public MemorySeam {
+public:
+    explicit PhysicalMemorySeam(Ram& ram) : ram_(ram) {}
+
+    InstructionReadResult
+    read_instruction(uint32_t address) override;
+
+    DataReadResult
+    read_data(uint32_t address, uint32_t size_bytes) override;
+
+
+    MemoryFault
+    write_data(uint32_t address,
+               uint32_t size_bytes,
+               uint32_t value) override;
+
+private:
+    Ram& ram_;
+};
+
+#include "mmu.hpp"
+
+// Instruction memory interface with Sv32 address translation.
+// Uses SATP to determine whether paging is enabled.
+class VirtualMemorySeam : public MemorySeam {
+public:
+    VirtualMemorySeam(Ram& ram, uint32_t satp)
+        : ram_(ram), mmu_(ram), satp_(satp) {}
+
+    InstructionReadResult
+    read_instruction(uint32_t virtual_address) override;
+    DataReadResult
+    read_data(uint32_t virtual_address,
+    uint32_t size_bytes) override;
+    
+    
+    MemoryFault
+    write_data(uint32_t virtual_address,
+           uint32_t size_bytes,
+           uint32_t value) override;
+
+    // Update SATP when the HART changes its page tables.
+    void set_satp(uint32_t satp) {
+        satp_ = satp;
+    }
+
+private:
+    Ram& ram_;
+    Mmu mmu_;
+    uint32_t satp_;
+};
+
+// Write data to physical RAM.
+MemoryFault PhysicalMemorySeam::write_data(
+    uint32_t address,
+    uint32_t size_bytes,
+    uint32_t value) {
+
+    if (size_bytes != 1 && size_bytes != 2 && size_bytes != 4) {
+        return MemoryFault::AccessFault;
+    }
+
+    if ((address % size_bytes) != 0 ||
+        !ram_.in_bounds(address, size_bytes)) {
+        return MemoryFault::AccessFault;
+    }
+
+    switch (size_bytes) {
+        case 1:
+            ram_.write_byte(address, static_cast<uint8_t>(value));
+            break;
+
+        case 2:
+            ram_.write_halfword(address, static_cast<uint16_t>(value));
+            break;
+
+        case 4:
+            ram_.write_word(address, value);
+            break;
+    }
+
+    return MemoryFault::None;
+}
+
+// Read data through virtual memory.
+DataReadResult VirtualMemorySeam::read_data(
+    uint32_t virtual_address,
+    uint32_t size_bytes) {
+
+    DataReadResult result;
+
+    if (size_bytes != 1 && size_bytes != 2 && size_bytes != 4) {
+        result.fault = MemoryFault::AccessFault;
+        return result;
+    }
+
+    uint64_t physical_address = 0;
+
+    result.fault = mmu_.translate_data(
+        virtual_address,
+        satp_,
+        MemoryAccessType::Load,
+        size_bytes,
+        physical_address
+    );
+
+    if (result.fault != MemoryFault::None) {
+        return result;
+    }
+
+    switch (size_bytes) {
+        case 1:
+            result.value = ram_.read_byte(physical_address);
+            break;
+
+        case 2:
+            result.value = ram_.read_halfword(physical_address);
+            break;
+
+        case 4:
+            result.value = ram_.read_word(physical_address);
+            break;
+    }
+
+    return result;
+}
+
+// Write data through virtual memory.
+MemoryFault VirtualMemorySeam::write_data(
+    uint32_t virtual_address,
+    uint32_t size_bytes,
+    uint32_t value) {
+
+    if (size_bytes != 1 && size_bytes != 2 && size_bytes != 4) {
+        return MemoryFault::AccessFault;
+    }
+
+    uint64_t physical_address = 0;
+
+    MemoryFault fault = mmu_.translate_data(
+        virtual_address,
+        satp_,
+        MemoryAccessType::Store,
+        size_bytes,
+        physical_address
+    );
+
+    if (fault != MemoryFault::None) {
+        return fault;
+    }
+
+    switch (size_bytes) {
+        case 1:
+            ram_.write_byte(physical_address,
+                            static_cast<uint8_t>(value));
+            break;
+
+        case 2:
+            ram_.write_halfword(physical_address,
+                                static_cast<uint16_t>(value));
+            break;
+
+        case 4:
+            ram_.write_word(physical_address, value);
+            break;
+    }
+    
+
+    return MemoryFault::None;
+}
+// Read 1, 2, or 4 bytes from physical RAM.
+DataReadResult PhysicalMemorySeam::read_data(
+    uint32_t address,
+    uint32_t size_bytes) {
+
+    DataReadResult result;
+
+    // Validate the access size.
+    if (size_bytes != 1 &&
+        size_bytes != 2 &&
+        size_bytes != 4) {
+        result.fault = MemoryFault::AccessFault;
+        return result;
+    }
+
+    // Check alignment and memory bounds.
+    if ((address % size_bytes) != 0 ||
+        !ram_.in_bounds(address, size_bytes)) {
+        result.fault = MemoryFault::AccessFault;
+        return result;
+    }
+
+    // Read the requested number of bytes.
+    switch (size_bytes) {
+        case 1:
+            result.value = ram_.read_byte(address);
+            break;
+
+        case 2:
+            result.value = ram_.read_halfword(address);
+            break;
+
+        case 4:
+            result.value = ram_.read_word(address);
+            break;
+    }
+
+    result.fault = MemoryFault::None;
+    return result;
+}

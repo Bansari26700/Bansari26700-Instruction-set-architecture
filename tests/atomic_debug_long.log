@@ -1,0 +1,2794 @@
+All self-tests passed.
+== RISC-V VM Configuration ==
+input elf   : tests/test_final_atomic.elf
+output      : -
+RV32M       : on
+RV32A       : on
+mem (bytes) : 1048576
+harts       : 2
+hz          : 100
+cache levels: 0
+mmu         : off
+tlb slots   : 8 (lru)
+bp slots    : 64 (default=0)
+Machine constructed with 2 HART(s), 1048576 bytes of RAM.
+ELF entry point: 0x100
+Executable end: 0x344
+Program counter should be set to 0x00000100.
+Pipeline register test passed!
+
+===== Cycle 1 =====
+Executing HART 0 at cycle 1
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 1
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 2 =====
+Executing HART 0 at cycle 2
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 2
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 3 =====
+Executing HART 0 at cycle 3
+ECALL stall detected in cycle 3
+Load-use stall detected in cycle 3
+Load-use stall: Fetch paused
+Pipeline registers committed
+Executing HART 1 at cycle 3
+ECALL stall detected in cycle 3
+Load-use stall detected in cycle 3
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 4 =====
+Executing HART 0 at cycle 4
+ECALL stall detected in cycle 4
+Load-use stall detected in cycle 4
+Load-use stall: Fetch paused
+Pipeline registers committed
+Executing HART 1 at cycle 4
+ECALL stall detected in cycle 4
+Load-use stall detected in cycle 4
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 5 =====
+Executing HART 0 at cycle 5
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 5
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 6 =====
+Executing HART 0 at cycle 6
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 6
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 7 =====
+Executing HART 0 at cycle 7
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 7
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 8 =====
+Executing HART 0 at cycle 8
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 8
+ECALL stall detected in cycle 8
+Load-use stall detected in cycle 8
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 9 =====
+Executing HART 0 at cycle 9
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 9
+ECALL stall detected in cycle 9
+Load-use stall detected in cycle 9
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 10 =====
+Executing HART 0 at cycle 10
+ECALL stall detected in cycle 10
+Load-use stall detected in cycle 10
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 11 =====
+Executing HART 0 at cycle 11
+ECALL stall detected in cycle 11
+Load-use stall detected in cycle 11
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 12 =====
+Executing HART 0 at cycle 12
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 13 =====
+Executing HART 0 at cycle 13
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 14 =====
+Executing HART 0 at cycle 14
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 15 =====
+Executing HART 0 at cycle 15
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 16 =====
+Executing HART 0 at cycle 16
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 17 =====
+Executing HART 0 at cycle 17
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 18 =====
+Executing HART 0 at cycle 18
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 19 =====
+Executing HART 0 at cycle 19
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 20 =====
+Executing HART 0 at cycle 20
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 21 =====
+Executing HART 0 at cycle 21
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 22 =====
+Executing HART 0 at cycle 22
+ECALL stall detected in cycle 22
+Load-use stall detected in cycle 22
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 23 =====
+Executing HART 0 at cycle 23
+ECALL stall detected in cycle 23
+Load-use stall detected in cycle 23
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 24 =====
+Executing HART 0 at cycle 24
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 24
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 25 =====
+Executing HART 0 at cycle 25
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 25
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 26 =====
+Executing HART 0 at cycle 26
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 26
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 27 =====
+Executing HART 0 at cycle 27
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 27
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 28 =====
+Executing HART 0 at cycle 28
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 28
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 29 =====
+Executing HART 0 at cycle 29
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 29
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 30 =====
+Executing HART 0 at cycle 30
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 30
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 31 =====
+Executing HART 0 at cycle 31
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 31
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 32 =====
+Executing HART 0 at cycle 32
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 32
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 33 =====
+Executing HART 0 at cycle 33
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 33
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 34 =====
+Executing HART 0 at cycle 34
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 34
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 35 =====
+Executing HART 0 at cycle 35
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 35
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 36 =====
+Executing HART 0 at cycle 36
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 36
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 37 =====
+Executing HART 0 at cycle 37
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 37
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 38 =====
+Executing HART 0 at cycle 38
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 38
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 39 =====
+Executing HART 0 at cycle 39
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 39
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 40 =====
+Executing HART 0 at cycle 40
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 40
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 41 =====
+Executing HART 0 at cycle 41
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 41
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 42 =====
+Executing HART 0 at cycle 42
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 42
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 43 =====
+Executing HART 0 at cycle 43
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 43
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 44 =====
+Executing HART 0 at cycle 44
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 44
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 45 =====
+Executing HART 0 at cycle 45
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 45
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 46 =====
+Executing HART 0 at cycle 46
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 46
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 47 =====
+Executing HART 0 at cycle 47
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 47
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 48 =====
+Executing HART 0 at cycle 48
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 48
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 49 =====
+Executing HART 0 at cycle 49
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 49
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 50 =====
+Executing HART 0 at cycle 50
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 50
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 51 =====
+Executing HART 0 at cycle 51
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 51
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 52 =====
+Executing HART 0 at cycle 52
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 52
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 53 =====
+Executing HART 0 at cycle 53
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 53
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 54 =====
+Executing HART 0 at cycle 54
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 54
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 55 =====
+Executing HART 0 at cycle 55
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 55
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 56 =====
+Executing HART 0 at cycle 56
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 56
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 57 =====
+Executing HART 0 at cycle 57
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 57
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 58 =====
+Executing HART 0 at cycle 58
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 58
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 59 =====
+Executing HART 0 at cycle 59
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 59
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 60 =====
+Executing HART 0 at cycle 60
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 60
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 61 =====
+Executing HART 0 at cycle 61
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 61
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 62 =====
+Executing HART 0 at cycle 62
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 62
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 63 =====
+Executing HART 0 at cycle 63
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 63
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 64 =====
+Executing HART 0 at cycle 64
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 64
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 65 =====
+Executing HART 0 at cycle 65
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 65
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 66 =====
+Executing HART 0 at cycle 66
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 66
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 67 =====
+Executing HART 0 at cycle 67
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 67
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 68 =====
+Executing HART 0 at cycle 68
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 68
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 69 =====
+Executing HART 0 at cycle 69
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 69
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 70 =====
+Executing HART 0 at cycle 70
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 70
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 71 =====
+Executing HART 0 at cycle 71
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 71
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 72 =====
+Executing HART 0 at cycle 72
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 72
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 73 =====
+Executing HART 0 at cycle 73
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 73
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 74 =====
+Executing HART 0 at cycle 74
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 74
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 75 =====
+Executing HART 0 at cycle 75
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 75
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 76 =====
+Executing HART 0 at cycle 76
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 76
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 77 =====
+Executing HART 0 at cycle 77
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 77
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 78 =====
+Executing HART 0 at cycle 78
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 78
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 79 =====
+Executing HART 0 at cycle 79
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 79
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 80 =====
+Executing HART 0 at cycle 80
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 80
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 81 =====
+Executing HART 0 at cycle 81
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 81
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 82 =====
+Executing HART 0 at cycle 82
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 82
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 83 =====
+Executing HART 0 at cycle 83
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 83
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 84 =====
+Executing HART 0 at cycle 84
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 84
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 85 =====
+Executing HART 0 at cycle 85
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 85
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 86 =====
+Executing HART 0 at cycle 86
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 86
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 87 =====
+Executing HART 0 at cycle 87
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 87
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 88 =====
+Executing HART 0 at cycle 88
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 88
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 89 =====
+Executing HART 0 at cycle 89
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 89
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 90 =====
+Executing HART 0 at cycle 90
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 90
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 91 =====
+Executing HART 0 at cycle 91
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 91
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 92 =====
+Executing HART 0 at cycle 92
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 92
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 93 =====
+Executing HART 0 at cycle 93
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 93
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 94 =====
+Executing HART 0 at cycle 94
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 94
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 95 =====
+Executing HART 0 at cycle 95
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 95
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 96 =====
+Executing HART 0 at cycle 96
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 96
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 97 =====
+Executing HART 0 at cycle 97
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 97
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 98 =====
+Executing HART 0 at cycle 98
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 98
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 99 =====
+Executing HART 0 at cycle 99
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 99
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 100 =====
+Executing HART 0 at cycle 100
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 100
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 101 =====
+Executing HART 0 at cycle 101
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 101
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 102 =====
+Executing HART 0 at cycle 102
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 102
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 103 =====
+Executing HART 0 at cycle 103
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 103
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 104 =====
+Executing HART 0 at cycle 104
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 104
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 105 =====
+Executing HART 0 at cycle 105
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 105
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 106 =====
+Executing HART 0 at cycle 106
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 106
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 107 =====
+Executing HART 0 at cycle 107
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 107
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 108 =====
+Executing HART 0 at cycle 108
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 108
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 109 =====
+Executing HART 0 at cycle 109
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 109
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 110 =====
+Executing HART 0 at cycle 110
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 110
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 111 =====
+Executing HART 0 at cycle 111
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 111
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 112 =====
+Executing HART 0 at cycle 112
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 112
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 113 =====
+Executing HART 0 at cycle 113
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 113
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 114 =====
+Executing HART 0 at cycle 114
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 114
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 115 =====
+Executing HART 0 at cycle 115
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 115
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 116 =====
+Executing HART 0 at cycle 116
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 116
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 117 =====
+Executing HART 0 at cycle 117
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 117
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 118 =====
+Executing HART 0 at cycle 118
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 118
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 119 =====
+Executing HART 0 at cycle 119
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 119
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 120 =====
+Executing HART 0 at cycle 120
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 120
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 121 =====
+Executing HART 0 at cycle 121
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 121
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 122 =====
+Executing HART 0 at cycle 122
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 122
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 123 =====
+Executing HART 0 at cycle 123
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 123
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 124 =====
+Executing HART 0 at cycle 124
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 124
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 125 =====
+Executing HART 0 at cycle 125
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 125
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 126 =====
+Executing HART 0 at cycle 126
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 126
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 127 =====
+Executing HART 0 at cycle 127
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 127
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 128 =====
+Executing HART 0 at cycle 128
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 128
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 129 =====
+Executing HART 0 at cycle 129
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 129
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 130 =====
+Executing HART 0 at cycle 130
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 130
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 131 =====
+Executing HART 0 at cycle 131
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 131
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 132 =====
+Executing HART 0 at cycle 132
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 132
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 133 =====
+Executing HART 0 at cycle 133
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 133
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 134 =====
+Executing HART 0 at cycle 134
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 134
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 135 =====
+Executing HART 0 at cycle 135
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 135
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 136 =====
+Executing HART 0 at cycle 136
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 136
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 137 =====
+Executing HART 0 at cycle 137
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 137
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 138 =====
+Executing HART 0 at cycle 138
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 138
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 139 =====
+Executing HART 0 at cycle 139
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 139
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 140 =====
+Executing HART 0 at cycle 140
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 140
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 141 =====
+Executing HART 0 at cycle 141
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 141
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 142 =====
+Executing HART 0 at cycle 142
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 142
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 143 =====
+Executing HART 0 at cycle 143
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 143
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 144 =====
+Executing HART 0 at cycle 144
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 144
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 145 =====
+Executing HART 0 at cycle 145
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 145
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 146 =====
+Executing HART 0 at cycle 146
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 146
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 147 =====
+Executing HART 0 at cycle 147
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 147
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 148 =====
+Executing HART 0 at cycle 148
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 148
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 149 =====
+Executing HART 0 at cycle 149
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 149
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 150 =====
+Executing HART 0 at cycle 150
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 150
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 151 =====
+Executing HART 0 at cycle 151
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 151
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 152 =====
+Executing HART 0 at cycle 152
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 152
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 153 =====
+Executing HART 0 at cycle 153
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 153
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 154 =====
+Executing HART 0 at cycle 154
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 154
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 155 =====
+Executing HART 0 at cycle 155
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 155
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 156 =====
+Executing HART 0 at cycle 156
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 156
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 157 =====
+Executing HART 0 at cycle 157
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 157
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 158 =====
+Executing HART 0 at cycle 158
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 158
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 159 =====
+Executing HART 0 at cycle 159
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 159
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 160 =====
+Executing HART 0 at cycle 160
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 160
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 161 =====
+Executing HART 0 at cycle 161
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 161
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 162 =====
+Executing HART 0 at cycle 162
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 162
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 163 =====
+Executing HART 0 at cycle 163
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 163
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 164 =====
+Executing HART 0 at cycle 164
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 164
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 165 =====
+Executing HART 0 at cycle 165
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 165
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 166 =====
+Executing HART 0 at cycle 166
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 166
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 167 =====
+Executing HART 0 at cycle 167
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 167
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 168 =====
+Executing HART 0 at cycle 168
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 168
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 169 =====
+Executing HART 0 at cycle 169
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 169
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 170 =====
+Executing HART 0 at cycle 170
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 170
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 171 =====
+Executing HART 0 at cycle 171
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 171
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 172 =====
+Executing HART 0 at cycle 172
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 172
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 173 =====
+Executing HART 0 at cycle 173
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 173
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 174 =====
+Executing HART 0 at cycle 174
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 174
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 175 =====
+Executing HART 0 at cycle 175
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 175
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 176 =====
+Executing HART 0 at cycle 176
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 176
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 177 =====
+Executing HART 0 at cycle 177
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 177
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 178 =====
+Executing HART 0 at cycle 178
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 178
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 179 =====
+Executing HART 0 at cycle 179
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 179
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 180 =====
+Executing HART 0 at cycle 180
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 180
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 181 =====
+Executing HART 0 at cycle 181
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 181
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 182 =====
+Executing HART 0 at cycle 182
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 182
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 183 =====
+Executing HART 0 at cycle 183
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 183
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 184 =====
+Executing HART 0 at cycle 184
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 184
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 185 =====
+Executing HART 0 at cycle 185
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 185
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 186 =====
+Executing HART 0 at cycle 186
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 186
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 187 =====
+Executing HART 0 at cycle 187
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 187
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 188 =====
+Executing HART 0 at cycle 188
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 188
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 189 =====
+Executing HART 0 at cycle 189
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 189
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 190 =====
+Executing HART 0 at cycle 190
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 190
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 191 =====
+Executing HART 0 at cycle 191
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 191
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 192 =====
+Executing HART 0 at cycle 192
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 192
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 193 =====
+Executing HART 0 at cycle 193
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 193
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 194 =====
+Executing HART 0 at cycle 194
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 194
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 195 =====
+Executing HART 0 at cycle 195
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 195
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 196 =====
+Executing HART 0 at cycle 196
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 196
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 197 =====
+Executing HART 0 at cycle 197
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 197
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 198 =====
+Executing HART 0 at cycle 198
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 198
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 199 =====
+Executing HART 0 at cycle 199
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 199
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 200 =====
+Executing HART 0 at cycle 200
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 200
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 201 =====
+Executing HART 0 at cycle 201
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 201
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 202 =====
+Executing HART 0 at cycle 202
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 202
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 203 =====
+Executing HART 0 at cycle 203
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 203
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 204 =====
+Executing HART 0 at cycle 204
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 204
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 205 =====
+Executing HART 0 at cycle 205
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 205
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 206 =====
+Executing HART 0 at cycle 206
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 206
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 207 =====
+Executing HART 0 at cycle 207
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 207
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 208 =====
+Executing HART 0 at cycle 208
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 208
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 209 =====
+Executing HART 0 at cycle 209
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 209
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 210 =====
+Executing HART 0 at cycle 210
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 210
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 211 =====
+Executing HART 0 at cycle 211
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 211
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 212 =====
+Executing HART 0 at cycle 212
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 212
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 213 =====
+Executing HART 0 at cycle 213
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 213
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 214 =====
+Executing HART 0 at cycle 214
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 214
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 215 =====
+Executing HART 0 at cycle 215
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 215
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 216 =====
+Executing HART 0 at cycle 216
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 216
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 217 =====
+Executing HART 0 at cycle 217
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 217
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 218 =====
+Executing HART 0 at cycle 218
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 218
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 219 =====
+Executing HART 0 at cycle 219
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 219
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 220 =====
+Executing HART 0 at cycle 220
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 220
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 221 =====
+Executing HART 0 at cycle 221
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 221
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 222 =====
+Executing HART 0 at cycle 222
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 222
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 223 =====
+Executing HART 0 at cycle 223
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 223
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 224 =====
+Executing HART 0 at cycle 224
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 224
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 225 =====
+Executing HART 0 at cycle 225
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 225
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 226 =====
+Executing HART 0 at cycle 226
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 226
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 227 =====
+Executing HART 0 at cycle 227
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 227
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 228 =====
+Executing HART 0 at cycle 228
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 228
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 229 =====
+Executing HART 0 at cycle 229
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 229
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 230 =====
+Executing HART 0 at cycle 230
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 230
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 231 =====
+Executing HART 0 at cycle 231
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 231
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 232 =====
+Executing HART 0 at cycle 232
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 232
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 233 =====
+Executing HART 0 at cycle 233
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 233
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 234 =====
+Executing HART 0 at cycle 234
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 234
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 235 =====
+Executing HART 0 at cycle 235
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 235
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 236 =====
+Executing HART 0 at cycle 236
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 236
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 237 =====
+Executing HART 0 at cycle 237
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 237
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 238 =====
+Executing HART 0 at cycle 238
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 238
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 239 =====
+Executing HART 0 at cycle 239
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 239
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 240 =====
+Executing HART 0 at cycle 240
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 240
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 241 =====
+Executing HART 0 at cycle 241
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 241
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 242 =====
+Executing HART 0 at cycle 242
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 242
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 243 =====
+Executing HART 0 at cycle 243
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 243
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 244 =====
+Executing HART 0 at cycle 244
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 244
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 245 =====
+Executing HART 0 at cycle 245
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 245
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 246 =====
+Executing HART 0 at cycle 246
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 246
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 247 =====
+Executing HART 0 at cycle 247
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 247
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 248 =====
+Executing HART 0 at cycle 248
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 248
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 249 =====
+Executing HART 0 at cycle 249
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 249
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 250 =====
+Executing HART 0 at cycle 250
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 250
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 251 =====
+Executing HART 0 at cycle 251
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 251
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 252 =====
+Executing HART 0 at cycle 252
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 252
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 253 =====
+Executing HART 0 at cycle 253
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 253
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 254 =====
+Executing HART 0 at cycle 254
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 254
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 255 =====
+Executing HART 0 at cycle 255
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 255
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 256 =====
+Executing HART 0 at cycle 256
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 256
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 257 =====
+Executing HART 0 at cycle 257
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 257
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 258 =====
+Executing HART 0 at cycle 258
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 258
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 259 =====
+Executing HART 0 at cycle 259
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 259
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 260 =====
+Executing HART 0 at cycle 260
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 260
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 261 =====
+Executing HART 0 at cycle 261
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 261
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 262 =====
+Executing HART 0 at cycle 262
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 262
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 263 =====
+Executing HART 0 at cycle 263
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 263
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 264 =====
+Executing HART 0 at cycle 264
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 264
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 265 =====
+Executing HART 0 at cycle 265
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 265
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 266 =====
+Executing HART 0 at cycle 266
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 266
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 267 =====
+Executing HART 0 at cycle 267
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 267
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 268 =====
+Executing HART 0 at cycle 268
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 268
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 269 =====
+Executing HART 0 at cycle 269
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 269
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 270 =====
+Executing HART 0 at cycle 270
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 270
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 271 =====
+Executing HART 0 at cycle 271
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 271
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 272 =====
+Executing HART 0 at cycle 272
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 272
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 273 =====
+Executing HART 0 at cycle 273
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 273
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 274 =====
+Executing HART 0 at cycle 274
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 274
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 275 =====
+Executing HART 0 at cycle 275
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 275
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 276 =====
+Executing HART 0 at cycle 276
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 276
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 277 =====
+Executing HART 0 at cycle 277
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 277
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 278 =====
+Executing HART 0 at cycle 278
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 278
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 279 =====
+Executing HART 0 at cycle 279
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 279
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 280 =====
+Executing HART 0 at cycle 280
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 280
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 281 =====
+Executing HART 0 at cycle 281
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 281
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 282 =====
+Executing HART 0 at cycle 282
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 282
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 283 =====
+Executing HART 0 at cycle 283
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 283
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 284 =====
+Executing HART 0 at cycle 284
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 284
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 285 =====
+Executing HART 0 at cycle 285
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 285
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 286 =====
+Executing HART 0 at cycle 286
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 286
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 287 =====
+Executing HART 0 at cycle 287
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 287
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 288 =====
+Executing HART 0 at cycle 288
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 288
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 289 =====
+Executing HART 0 at cycle 289
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 289
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 290 =====
+Executing HART 0 at cycle 290
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 290
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 291 =====
+Executing HART 0 at cycle 291
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 291
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 292 =====
+Executing HART 0 at cycle 292
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 292
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 293 =====
+Executing HART 0 at cycle 293
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 293
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 294 =====
+Executing HART 0 at cycle 294
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 294
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 295 =====
+Executing HART 0 at cycle 295
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 295
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 296 =====
+Executing HART 0 at cycle 296
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 296
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 297 =====
+Executing HART 0 at cycle 297
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 297
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 298 =====
+Executing HART 0 at cycle 298
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 298
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 299 =====
+Executing HART 0 at cycle 299
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 299
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 300 =====
+Executing HART 0 at cycle 300
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 300
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 301 =====
+Executing HART 0 at cycle 301
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 301
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 302 =====
+Executing HART 0 at cycle 302
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 302
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 303 =====
+Executing HART 0 at cycle 303
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 303
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 304 =====
+Executing HART 0 at cycle 304
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 304
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 305 =====
+Executing HART 0 at cycle 305
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 305
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 306 =====
+Executing HART 0 at cycle 306
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 306
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 307 =====
+Executing HART 0 at cycle 307
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 307
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 308 =====
+Executing HART 0 at cycle 308
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 308
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 309 =====
+Executing HART 0 at cycle 309
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 309
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 310 =====
+Executing HART 0 at cycle 310
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 310
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 311 =====
+Executing HART 0 at cycle 311
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 311
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 312 =====
+Executing HART 0 at cycle 312
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 312
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 313 =====
+Executing HART 0 at cycle 313
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 313
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 314 =====
+Executing HART 0 at cycle 314
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 314
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 315 =====
+Executing HART 0 at cycle 315
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 315
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 316 =====
+Executing HART 0 at cycle 316
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 316
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 317 =====
+Executing HART 0 at cycle 317
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 317
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 318 =====
+Executing HART 0 at cycle 318
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 318
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 319 =====
+Executing HART 0 at cycle 319
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 319
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 320 =====
+Executing HART 0 at cycle 320
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 320
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 321 =====
+Executing HART 0 at cycle 321
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 321
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 322 =====
+Executing HART 0 at cycle 322
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 322
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 323 =====
+Executing HART 0 at cycle 323
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 323
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 324 =====
+Executing HART 0 at cycle 324
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 324
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 325 =====
+Executing HART 0 at cycle 325
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 325
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 326 =====
+Executing HART 0 at cycle 326
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 326
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 327 =====
+Executing HART 0 at cycle 327
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 327
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 328 =====
+Executing HART 0 at cycle 328
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 328
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 329 =====
+Executing HART 0 at cycle 329
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 329
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 330 =====
+Executing HART 0 at cycle 330
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 330
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 331 =====
+Executing HART 0 at cycle 331
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 331
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 332 =====
+Executing HART 0 at cycle 332
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 332
+ECALL stall detected in cycle 332
+Load-use stall detected in cycle 332
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 333 =====
+Executing HART 0 at cycle 333
+Fetch completed
+Pipeline registers committed
+Executing HART 1 at cycle 333
+ECALL stall detected in cycle 333
+Load-use stall detected in cycle 333
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 334 =====
+Executing HART 0 at cycle 334
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 335 =====
+Executing HART 0 at cycle 335
+ECALL stall detected in cycle 335
+Load-use stall detected in cycle 335
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 336 =====
+Executing HART 0 at cycle 336
+ECALL stall detected in cycle 336
+Load-use stall detected in cycle 336
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 337 =====
+Executing HART 0 at cycle 337
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 338 =====
+Executing HART 0 at cycle 338
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 339 =====
+Executing HART 0 at cycle 339
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 340 =====
+Executing HART 0 at cycle 340
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 341 =====
+Executing HART 0 at cycle 341
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 342 =====
+Executing HART 0 at cycle 342
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 343 =====
+Executing HART 0 at cycle 343
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 344 =====
+Executing HART 0 at cycle 344
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 345 =====
+Executing HART 0 at cycle 345
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 346 =====
+Executing HART 0 at cycle 346
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 347 =====
+Executing HART 0 at cycle 347
+ECALL stall detected in cycle 347
+Load-use stall detected in cycle 347
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 348 =====
+Executing HART 0 at cycle 348
+ECALL stall detected in cycle 348
+Load-use stall detected in cycle 348
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 349 =====
+Executing HART 0 at cycle 349
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 350 =====
+Executing HART 0 at cycle 350
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 351 =====
+Executing HART 0 at cycle 351
+Fetch completed
+Pipeline registers committed
+
+===== Cycle 352 =====
+Executing HART 0 at cycle 352
+ECALL stall detected in cycle 352
+Load-use stall detected in cycle 352
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 353 =====
+Executing HART 0 at cycle 353
+ECALL stall detected in cycle 353
+Load-use stall detected in cycle 353
+Load-use stall: Fetch paused
+Pipeline registers committed
+
+===== Cycle 354 =====
+
+HART 0 final registers:
+x1 = 0
+x3 = 0
+x4 = 0
+x5 (mhartid) = 1
+x6 (address) = 1536
+x7 (value) = 200
+
+HART 1 final registers:
+x1 = 0
+x3 = 0
+x4 = 0
+x5 (mhartid) = 1
+x6 (address) = 1536
+x7 (value) = 1

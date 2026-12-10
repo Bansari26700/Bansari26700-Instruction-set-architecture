@@ -33,10 +33,11 @@
 
 struct ElfLoadResult {
     bool success = false;
-    uint32_t entry_point = 0; // e_entry, valid only if success == true
-    std::string error;        // human-readable reason, valid only if !success
+    uint32_t entry_point = 0;
+    uint32_t loaded_end = 0;
+    uint32_t executable_end = 0;
+    std::string error;
 };
-
 // Loads `path` into `ram` per the PT_LOAD-segment algorithm described
 // above. Returns success=false with a descriptive error for: file not
 // found/unreadable, bad magic, wrong e_type (not executable), wrong
